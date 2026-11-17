@@ -1,0 +1,19 @@
+Problem 5 - Selective 4-Line Join
+
+R1 tuples: 5000
+R2 tuples: 5000
+R3 tuples: 5000
+R4 tuples: 5000
+
+Problem 2 - Simplified Yannakakis
+Output tuples: 500
+Median runtime: 1.472 ms
+Sizes after reduction: [500, 500, 500, 5000]
+
+Problem 3 - Sequential Join
+Output tuples: 500
+Median runtime: 3039.339 ms
+Intermediate sizes: [5000, 2025500, 2025500, 500]
+Maximum intermediate size: 2025500
+
+Results identical: True

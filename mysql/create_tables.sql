@@ -1,0 +1,25 @@
+DROP DATABASE IF EXISTS cs580;
+CREATE DATABASE cs580;
+USE cs580;
+
+CREATE TABLE R1 (
+    a1 INT,
+    a2 INT
+);
+
+CREATE TABLE R2 (
+    a2 INT,
+    a3 INT
+);
+
+CREATE TABLE R3 (
+    a3 INT,
+    a4 INT
+);
+
+CREATE TABLE R4 (
+    a4 INT,
+    a5 INT
+);
+
+
