@@ -1,32 +1,46 @@
-# Problem 5 — Selective four-relation line join
+## Problem 5 - Selective Four-Relation Line Join
 
-Each relation contained 5,000 rows. Both algorithms returned 500 five-value
-tuples. Comparing the occurrence count of every tuple confirmed that their
-outputs agreed. We loaded the files once, ran each complete in-memory join
-five times, and compared the outputs after timing.
+Each relation contained 5,000 tuples. Both algorithms returned the same 500 output tuples.
 
-| Algorithm | Median runtime | Observed sizes |
+| Algorithm | Median Runtime | Observed Sizes |
 |---|---:|---|
-| Simplified Yannakakis | 2.898 ms | After reduction, R1 through R4 contained 500, 500, 500, and 5,000 rows. |
-| Sequential hash join | 2,589.094 ms | The joins through R2 and R3 each produced 2,025,500 rows. |
+| Simplified Yannakakis | 2.898 ms | Reduced sizes: `[500, 500, 500, 5000]` |
+| Sequential Join | 2589.094 ms | Intermediate sizes reached 2,025,500 tuples |
 
-The first join explains the size of the sequential intermediates. Each A2
-key from 1 through 10 occurs 450 times in R1 and 450 times in R2.
-Together those keys generate 10 × 450 × 450 = 2,025,000 matching pairs.
-Another 500 keys each contribute one pair. The sequential algorithm
-materializes all 2,025,500 triples and then 2,025,500 quadruples. By the
-final join, every path from the ten frequent keys has dropped out.
+The large difference in runtime comes from the intermediate results created by the sequential join.
 
-The backward semijoin pass tests which rows can reach R4 before building
-any prefixes. It keeps 500 rows in each of R1, R2, and R3, so enumeration
-skips the 2,025,000 pairs that would never produce a full answer. This
-explains why the sequential join took about 893 times as long in this run.
+After joining `R1` and `R2`, the sequential algorithm produced 2,025,500 tuples. The next join with `R3` also produced 2,025,500 tuples. However, the final output contained only 500 tuples.
 
-For four relations of N rows each, the expected cost of the reduced
-join is O(N + OUT). The sequential join takes expected O(N + P₂ + P₃ +
-OUT), where P₂ and P₃ are its intermediate row counts. Both methods have
-the same OUT of 500 here, but P₂ and P₃ dominate the sequential run.
+The simplified Yannakakis approach performs a backward semijoin reduction before generating the final result. This reduced `R1`, `R2`, and `R3` to only 500 tuples each. As a result, it avoided creating the large intermediate results produced by the sequential join.
 
-Run `python3 scripts/problem5_solve.py` from the project root to repeat
-the experiment. Individual durations in nanoseconds are recorded in
-`results/problem5_results.json`.
+This explains why the simplified Yannakakis implementation was much faster on this selective dataset.
+
+For this line query, the reduced join has an expected complexity of approximately:
+
+```text
+O(N + OUT)
+```
+
+while the sequential join also depends on the size of its intermediate results:
+
+```text
+O(N + P2 + P3 + OUT)
+```
+
+where `P2` and `P3` are the intermediate join sizes.
+
+In this experiment, both algorithms produced the same final result, but the sequential join spent most of its time materializing tuples that were later removed.
+
+### Reproducing the Experiment
+
+Run:
+
+```bash
+python3 scripts/problem5_solve.py
+```
+
+The detailed timings are saved in:
+
+```text
+results/problem5_results.json
+```
