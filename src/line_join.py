@@ -1,38 +1,22 @@
+from src.hash_join import index_relation
 from src.semijoin import semijoin
 
 
 def line_join(relations):
-    reduced = [list(r) for r in relations]
-
+    reduced = [list(relation) for relation in relations]
     for i in range(len(reduced) - 2, -1, -1):
         reduced[i] = semijoin(reduced[i], reduced[i + 1])
 
-    indexes = []
-
-    for relation in reduced[1:]:
-        index = {}
-
-        for row in relation:
-            if row[0] not in index:
-                index[row[0]] = []
-
-            index[row[0]].append(row[1])
-
-        indexes.append(index)
-
+    indexes = [index_relation(relation) for relation in reduced[1:]]
     result = []
 
-    def extend(current, level):
-        if level == len(reduced):
-            result.append(current)
+    def extend(prefix, depth):
+        if depth == len(indexes):
+            result.append(prefix)
             return
-
-        key = current[-1]
-
-        for value in indexes[level - 1].get(key, []):
-            extend(current + (value,), level + 1)
+        for value in indexes[depth].get(prefix[-1], ()):
+            extend(prefix + (value,), depth + 1)
 
     for row in reduced[0]:
-        extend(row, 1)
-
+        extend(row, 0)
     return result, reduced

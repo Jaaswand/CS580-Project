@@ -1,15 +1,18 @@
+from collections import defaultdict
+
+
+def index_relation(relation):
+    index = defaultdict(list)
+    for key, value in relation:
+        index[key].append(value)
+    return index
+
+
 def hash_join(r1, r2):
-    index = {}
-
-    for b, c in r2:
-        if b not in index:
-            index[b] = []
-        index[b].append(c)
-
+    index = index_relation(r2)
     result = []
-
-    for a, b in r1:
-        for c in index.get(b, []):
-            result.append((a, b, c))
-
+    for row in r1:
+        prefix = tuple(row)
+        for value in index.get(prefix[-1], ()):
+            result.append(prefix + (value,))
     return result
