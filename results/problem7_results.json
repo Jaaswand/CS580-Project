@@ -1,0 +1,75 @@
+{
+    "dataset": "problem7_triangle_tail",
+    "input_sizes": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+    ],
+    "algorithms": {
+        "GenericJoin": {
+            "triangle_size": 548,
+            "output_size": 36,
+            "all_runs_ns": [
+                715075667,
+                709650375,
+                707592459,
+                709293042,
+                723344042
+            ],
+            "median_runtime_ns": 709650375
+        },
+        "GHW": {
+            "triangle_intermediate": 40748,
+            "triangle_size": 548,
+            "sizes_after_reduction": [
+                36,
+                36,
+                36,
+                36,
+                36,
+                36,
+                36,
+                500
+            ],
+            "output_size": 36,
+            "all_runs_ns": [
+                4478583,
+                3896708,
+                3801541,
+                3813084,
+                3739083
+            ],
+            "median_runtime_ns": 3813084
+        },
+        "FHW": {
+            "triangle_size": 548,
+            "sizes_after_reduction": [
+                36,
+                36,
+                36,
+                36,
+                36,
+                36,
+                36,
+                500
+            ],
+            "output_size": 36,
+            "all_runs_ns": [
+                668709,
+                642667,
+                689833,
+                631333,
+                630417
+            ],
+            "median_runtime_ns": 642667
+        }
+    },
+    "results_identical": true
+}

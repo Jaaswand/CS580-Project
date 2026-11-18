@@ -1,4 +1,4 @@
-## Problem 5 - Selective Four-Relation Line Join
+# Problem 5 - Selective Four-Relation Line Join
 
 Each relation contained 5,000 tuples. Both algorithms returned the same 500 output tuples.
 
@@ -31,16 +31,4 @@ where `P2` and `P3` are the intermediate join sizes.
 
 In this experiment, both algorithms produced the same final result, but the sequential join spent most of its time materializing tuples that were later removed.
 
-### Reproducing the Experiment
-
-Run:
-
-```bash
-python3 scripts/problem5_solve.py
-```
-
-The detailed timings are saved in:
-
-```text
-results/problem5_results.json
-```
+Run `python3 scripts/problem5_solve.py` from the repository root. [Recorded measurements](../results/problem5_results.json)

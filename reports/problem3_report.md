@@ -1,6 +1,6 @@
-## Problem 3 – Sequential Line Join
+# Problem 3 – Sequential Line Join
 
-For Problem 3, I evaluated the line join from left to right.
+The sequential algorithm evaluates the line join from left to right, reusing the Problem 1 hash join at each stage.
 
 The algorithm first joins `R1` with `R2`. The result of that join is then joined with `R3`, and this process continues until the final relation.
 
@@ -55,16 +55,4 @@ The selective dataset behaved very differently. The first join produced 2,025,50
 
 This shows the main weakness of the sequential approach: it may create and store a very large number of tuples that are later removed by subsequent joins.
 
-### Reproducing the Experiment
-
-Run:
-
-```bash
-python3 scripts/problem3_solve.py
-```
-
-The detailed timings are stored in:
-
-```text
-results/problem3_results.json
-```
+Run `python3 scripts/problem3_solve.py` from the repository root. [Recorded measurements](../results/problem3_results.json)
