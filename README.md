@@ -10,7 +10,8 @@ This project compares three ways to evaluate relational joins on the supplied CS
 | `src/` | Join algorithms, schema-based data loading, timing, and comparison reporting |
 | `scripts/` | One command-line runner per implemented problem |
 | `mysql/` | Temporary table definitions, data loading statements, and the four-relation query for Problem 6 |
-| `results/` | Written problem reports, plus locally generated outputs after running the experiments |
+| `results/` | Recorded benchmark results in JSON and the complete Problem 1 join |
+| `reports/` | Written algorithm explanations and analysis of the recorded runs |
 
 ## Setup
 
@@ -20,15 +21,15 @@ Problem 6 also requires the `mysql` client on your PATH and a running MySQL serv
 
 ## Run the experiments
 
-Each command prints a summary and writes the listed files under `results/`. Generated outputs are ignored by Git and are replaced on each run. The Markdown reports describe the original recorded runs.
+Each command prints a summary and writes the listed files under `results/`. A clone includes the original results. Rerunning a command replaces its result files with local measurements.
 
 | Problem | Command | Generated files | Expected output rows |
 | --- | --- | --- | ---: |
 | 1 · Two-relation hash join | `python3 scripts/problem1_solve.py` | `problem1_join.txt`, `problem1_results.json` | 120,400 |
 | 2 · Simplified Yannakakis | `python3 scripts/problem2_solve.py` | `problem2_results.json` | 193 random, 500 selective |
 | 3 · Sequential hash join | `python3 scripts/problem3_solve.py` | `problem3_results.json` | 193 random, 500 selective |
-| 4 · Compare joins on random data | `python3 scripts/problem4_solve.py` | `problem4_results.txt` | 193 per algorithm |
-| 5 · Compare joins on selective data | `python3 scripts/problem5_solve.py` | `problem5_results.txt` | 500 per algorithm |
+| 4 · Compare joins on random data | `python3 scripts/problem4_solve.py` | `problem4_results.json` | 193 per algorithm |
+| 5 · Compare joins on selective data | `python3 scripts/problem5_solve.py` | `problem5_results.json` | 500 per algorithm |
 | 6 · MySQL on selective data | `python3 scripts/problem6_solve.py -u root -p` | `problem6_results.json` | 500 per execution |
 
 For Problem 6, replace `root` with your MySQL account. The client prompts for its password. The runner executes the SQL files in one session, compares all five query results with both Python joins including duplicate counts, and saves the execution plan.

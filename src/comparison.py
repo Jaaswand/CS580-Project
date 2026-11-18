@@ -1,7 +1,7 @@
 from collections import Counter
 from statistics import median
 
-from src.benchmark import load_relations, measure, write_result
+from src.benchmark import load_relations, measure, write_json
 from src.line_join import line_join
 from src.sequential_join import sequential_join
 
@@ -16,30 +16,26 @@ def compare_joins(dataset, problem, title):
     intermediate_sizes = stats["intermediate_sizes"][1:-1]
     identical = Counter(line_result) == Counter(sequential_result)
 
-    output = [
-        title,
-        "",
-        f"R1 tuples: {len(relations[0])}",
-        f"R2 tuples: {len(relations[1])}",
-        f"R3 tuples: {len(relations[2])}",
-        f"R4 tuples: {len(relations[3])}",
-        "",
-        "Problem 2 - Simplified Yannakakis",
-        f"Output tuples: {len(line_result)}",
-        f"Median runtime: {line_runtime / 1_000_000:.3f} ms",
-        f"Run times (ns): {line_times}",
-        f"Sizes after reduction: {reduced_sizes}",
-        "",
-        "Problem 3 - Sequential Join",
-        f"Output tuples: {len(sequential_result)}",
-        f"Median runtime: {sequential_runtime / 1_000_000:.3f} ms",
-        f"Run times (ns): {sequential_times}",
-        f"Intermediate sizes (after R2 and R3): {intermediate_sizes}",
-        f"Maximum intermediate size: {max(intermediate_sizes)}",
-        "",
-        f"Results identical: {identical}",
-    ]
-
-    report = "\n".join(output)
-    write_result(f"problem{problem}_results.txt", report + "\n")
-    print(report)
+    results = {
+        "dataset": dataset,
+        "input_sizes": [len(relation) for relation in relations],
+        "line_join": {
+            "output_tuples": len(line_result),
+            "all_runs_ns": line_times,
+            "median_runtime_ns": line_runtime,
+            "reduced_sizes": reduced_sizes,
+        },
+        "sequential_join": {
+            "output_tuples": len(sequential_result),
+            "all_runs_ns": sequential_times,
+            "median_runtime_ns": sequential_runtime,
+            "proper_intermediate_sizes": intermediate_sizes,
+            "max_intermediate_size": max(intermediate_sizes),
+        },
+        "results_identical": identical,
+    }
+    write_json(problem, results)
+    print(title)
+    print(f"Line join: {len(line_result)} tuples, median {line_runtime / 1_000_000:.3f} ms")
+    print(f"Sequential join: {len(sequential_result)} tuples, median {sequential_runtime / 1_000_000:.3f} ms")
+    print(f"Results identical: {identical}")

@@ -29,4 +29,4 @@ times on the same inputs. The intervals include building indexes and
 materializing tuples. We compared the outputs and wrote the results
 after timing. Run `python3 scripts/problem4_solve.py` from the project
 root to repeat the experiment. The individual durations in nanoseconds
-are in `results/problem4_results.txt`.
+are in `results/problem4_results.json`.

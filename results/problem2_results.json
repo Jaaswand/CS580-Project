@@ -1,0 +1,50 @@
+[
+    {
+        "dataset": "problem4_random_4line",
+        "input_sizes": [
+            1000,
+            1000,
+            1000,
+            1000
+        ],
+        "reduced_sizes": [
+            177,
+            1000,
+            1000,
+            1000
+        ],
+        "output_tuples": 193,
+        "all_runs_ns": [
+            3375875,
+            1437125,
+            2044500,
+            1255125,
+            1356209
+        ],
+        "median_runtime_ns": 1437125
+    },
+    {
+        "dataset": "problem5_selective_4line",
+        "input_sizes": [
+            5000,
+            5000,
+            5000,
+            5000
+        ],
+        "reduced_sizes": [
+            500,
+            500,
+            500,
+            5000
+        ],
+        "output_tuples": 500,
+        "all_runs_ns": [
+            7596250,
+            3092208,
+            7939833,
+            5804416,
+            3981459
+        ],
+        "median_runtime_ns": 5804416
+    }
+]

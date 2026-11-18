@@ -29,4 +29,4 @@ the same OUT of 500 here, but P₂ and P₃ dominate the sequential run.
 
 Run `python3 scripts/problem5_solve.py` from the project root to repeat
 the experiment. Individual durations in nanoseconds are recorded in
-`results/problem5_results.txt`.
+`results/problem5_results.json`.

@@ -1,0 +1,43 @@
+{
+    "dataset": "problem4_random_4line",
+    "input_sizes": [
+        1000,
+        1000,
+        1000,
+        1000
+    ],
+    "line_join": {
+        "output_tuples": 193,
+        "all_runs_ns": [
+            3372750,
+            2547750,
+            2448833,
+            1647083,
+            17913959
+        ],
+        "median_runtime_ns": 2547750,
+        "reduced_sizes": [
+            177,
+            1000,
+            1000,
+            1000
+        ]
+    },
+    "sequential_join": {
+        "output_tuples": 193,
+        "all_runs_ns": [
+            2309500,
+            1481417,
+            1232083,
+            1397208,
+            12879959
+        ],
+        "median_runtime_ns": 1481417,
+        "proper_intermediate_sizes": [
+            193,
+            193
+        ],
+        "max_intermediate_size": 193
+    },
+    "results_identical": true
+}

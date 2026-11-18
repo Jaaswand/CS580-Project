@@ -1,0 +1,20 @@
+{
+    "mysql_version": "8.1.0",
+    "input_sizes": [
+        5000,
+        5000,
+        5000,
+        5000
+    ],
+    "output_tuples": 500,
+    "matches_both_python_joins": true,
+    "all_runs_us": [
+        1298781,
+        1278490,
+        1250738,
+        1177878,
+        1220048
+    ],
+    "median_runtime_ms": 1250.738,
+    "explain_analyze": "-> Inner hash join (r4.a4 = r3.a4)  (cost=489e+9 rows=488e+9) (actual time=906..1236 rows=500 loops=1)\n    -> Table scan on R4  (cost=335e-6 rows=4640) (actual time=0.0166..1.51 rows=5000 loops=1)\n    -> Hash\n        -> Inner hash join (r3.a3 = r2.a3)  (cost=1.05e+9 rows=1.05e+9) (actual time=277..661 rows=2.03e+6 loops=1)\n            -> Table scan on R3  (cost=245e-6 rows=4630) (actual time=0.012..1.51 rows=5000 loops=1)\n            -> Hash\n                -> Inner hash join (r2.a2 = r1.a2)  (cost=2.27e+6 rows=2.27e+6) (actual time=2.05..85.4 rows=2.03e+6 loops=1)\n                    -> Table scan on R2  (cost=0.0128 rows=5215) (actual time=0.00817..1.94 rows=5000 loops=1)\n                    -> Hash\n                        -> Table scan on R1  (cost=439 rows=4356) (actual time=0.035..1.53 rows=5000 loops=1)"
+}
