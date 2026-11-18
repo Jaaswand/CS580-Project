@@ -30,17 +30,13 @@ Thus, after the final relation is processed, the result is exactly the complete 
 
 ## Cost
 
-The runtime depends heavily on the sizes of the intermediate results.
-
-If `Pi` is the number of tuples after joining through relation `Ri`, then the total expected running time is approximately:
+For a fixed-length chain and expected constant-time hash lookups, the running time is
 
 ```text
-O(total input size + sum of intermediate sizes)
+O(total input size + sum of proper intermediate sizes + OUT)
 ```
 
-For a fixed number of relations, hash-table construction and probing are expected to take constant time per tuple.
-
-This means the algorithm can become expensive when an early join creates a very large intermediate result, even if the final output is small.
+The proper intermediates are the prefix joins materialized before the final stage. Each is built once and scanned at the next stage. OUT counts the final tuples emitted. Even a two-relation join with no proper intermediate can emit N² matching pairs from two N-row inputs.
 
 ## Measurements
 

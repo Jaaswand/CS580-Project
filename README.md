@@ -41,4 +41,6 @@ The [SQL scripts](mysql/) define four session-local tables, load the Problem 5 d
 
 The [runners](scripts/) write measurements to [results](results/) and print a summary. Rerunning a problem replaces its output files. The [reports](reports/) describe the recorded runs in this repository.
 
+The recorded Problem 4 and 5 comparisons alternated the two algorithms in each of five rounds. The current runner completes five simplified Yannakakis trials followed by five sequential join trials.
+
 Python timings include index construction and in-memory output materialization. Input loading, validation, and file writes occur outside the timed interval. MySQL timings bracket the full query with server timestamps and include returning its rows. Setup and the separate execution-plan run occur outside that interval. Runtimes vary by machine, and MySQL can choose a different join order on a subsequent run.
