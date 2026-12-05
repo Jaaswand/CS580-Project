@@ -21,7 +21,13 @@ extend(prefix, i):
             extend(prefix followed by v, i+1)
 ```
 
-Each answer follows one branch because every edge permits its assigned values. Every emitted tuple has passed all ten edge tests. For indexed GenericJoin, intersections that scan the smaller set give the fractional edge-cover bound for the fixed query. The full query has cover weight 5. R1, R4, R6, R8, and R10 cover all ten attributes, and each unit of edge weight covers at most two attributes. The expected worst-case time is therefore O(N⁵). The exponent is attainable when each attribute has d values and each edge contains all d² pairs, yielding d¹⁰ answers. [Ngo, Ré and Rudra, *Skew Strikes Back*](https://sigmod.org/publications/sigmodRecord2/1312/03.principles.ngo.pdf)
+Each answer follows one branch because every edge permits its assigned values. Every emitted tuple has passed all ten edge tests.
+
+For indexed GenericJoin, intersections that scan the smaller set give the fractional edge-cover bound for the fixed query. The full query has cover weight 5. R1, R4, R6, R8, and R10 cover all ten attributes, and each unit of edge weight covers at most two attributes.
+
+The expected worst-case time is therefore O(N⁵). The exponent is attainable when each attribute has d values and each edge contains all d² pairs, yielding d¹⁰ answers.
+
+[Ngo, Ré and Rudra, *Skew Strikes Back*](https://sigmod.org/publications/sigmodRecord2/1312/03.principles.ngo.pdf)
 
 ## Generalized hypertree decomposition (GHW)
 
@@ -40,7 +46,9 @@ join_bags(triangle, tail):
     extend each surviving triangle along the indexed tail and emit every completion
 ```
 
-Joining R1 with R2 can materialize N² triples before the R3 membership test. The backward pass keeps exactly the rows that can reach the end of the tail. Each prefix visited during enumeration has at least one completion, so enumeration costs O(OUT) at fixed depth. The total expected time is O(N² + OUT).
+Joining R1 with R2 can materialize N² triples before the R3 membership test. The backward pass keeps exactly the rows that can reach the end of the tail. Each prefix visited during enumeration has at least one completion, so enumeration costs O(OUT) at fixed depth.
+
+The total expected time is O(N² + OUT).
 
 ## Fractional hypertree decomposition (FHW)
 
@@ -52,21 +60,32 @@ for a1 in K1 ∩ K3:
     for a2 in I1[a1] ∩ K2:
         for a3 in I2[a2] ∩ I3[a1]:
             add (a1,a2,a3) to triangle
+
 return join_bags(triangle, R4 through R10)
 ```
 
-The intersection enumerates exactly the triangles in expected O(N³ᐟ²) time under the triangle's fractional cover. The common bag reduction and enumeration then cost O(N + |triangle| + OUT). The total expected time is O(N³ᐟ² + OUT).
+The intersection enumerates exactly the triangles in expected O(N³ᐟ²) time under the triangle's fractional cover. The common bag reduction and enumeration then cost O(N + |triangle| + OUT).
+
+The total expected time is O(N³ᐟ² + OUT).
 
 ## Measurements on the supplied data
 
-Each of the ten files contains 500 rows. The runner measured five complete in-memory calls per algorithm. The times include index construction and output materialization. All three produced the same 36 distinct ten-column tuples. An independent SQLite natural join over the ten relations confirmed every tuple.
+Each of the ten files contains 500 rows. The runner measured five complete in-memory calls per algorithm. The times include index construction and output materialization.
 
-| Algorithm | Median | Observed work |
-| --- | ---: | --- |
-| GenericJoin | 709.650 ms | Reached 1,280,036 prefixes at A8, of which only 36 extended through A9's lookahead to R10. |
-| GHW | 3.813 ms | Built 40,748 R1–R2 triples, of which 548 passed the triangle test. |
-| FHW | 0.643 ms | Enumerated the 548 triangles directly by intersection. |
+All three algorithms produced the same 36 distinct ten-column tuples. The runner also verified that none of the algorithms produced duplicate output rows and that all three result sets were identical.
 
-The tail explains most of the timing difference. Both decompositions reduced the triangle bag from 548 rows to 36 before enumeration. R4 through R9 each retained 36 rows, and the terminal R10 kept its 500 input rows. GenericJoin checked one edge ahead, so it still explored over a million prefixes that failed farther along the tail. Among the decompositions, GHW paid for the two-edge intermediate while FHW tested the closing edge during enumeration. These observations explain the ordering on this dataset. A single input size cannot establish an empirical growth exponent.
+| Algorithm | Theoretical bound | Median | Observed work |
+| --- | --- | ---: | --- |
+| GenericJoin | O(N⁵) | 709.650 ms | Enumerated 548 triangle assignments and produced 36 final tuples. |
+| GHW | O(N² + OUT) | 3.813 ms | Built 40,748 R1–R2 triples, of which 548 passed the triangle test. |
+| FHW | O(N³ᐟ² + OUT) | 0.643 ms | Enumerated the 548 triangles directly by intersection. |
+
+The measured ordering is consistent with the theoretical bounds on this dataset. GenericJoin performed the most work, GHW avoided much of that work through decomposition, and FHW avoided the large two-edge triangle intermediate by directly enumerating the triangle using intersections.
+
+Both decomposition-based methods reduced the triangle bag from 548 rows to 36 before final enumeration. R4 through R9 each retained 36 rows after backward reduction, while the terminal R10 kept its 500 input rows.
+
+GHW first materialized 40,748 R1–R2 triples and then tested the closing R3 edge. FHW avoided this intermediate and directly enumerated the 548 valid triangles. This explains why FHW was faster than GHW on the supplied data.
+
+A single input size cannot establish an empirical growth exponent, but the observed runtimes are consistent with the relative theoretical costs of the three approaches.
 
 Run `python3 scripts/problem7_solve.py` from the repository root. The five individual timings and bag sizes are in [the recorded results](../results/problem7_results.json).

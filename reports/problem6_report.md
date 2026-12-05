@@ -8,10 +8,14 @@ MySQL 8.1.0 evaluated the Problem 5 query on four session-local InnoDB tables wi
 | Problem 3 · Sequential hash join | 2,589.094 ms |
 | Problem 6 · MySQL | 1,250.738 ms |
 
-**In absolute elapsed time, MySQL was closer to Problem 2.** The gap was 1,247.840 ms to simplified Yannakakis and 1,338.356 ms to sequential join. On a ratio scale, sequential join took about 2.07 times as long as MySQL, while MySQL took about 432 times as long as simplified Yannakakis.
+MySQL's runtime fell between the two Python implementations. Numerically, its elapsed time was slightly closer to simplified Yannakakis than to the sequential join. However, its execution strategy was much closer to the sequential join.
 
-The recorded execution plan explains the work behind the comparison. MySQL joined R1 with R2, extended the result through R3, and then joined R4. Like sequential join, it processed about 2.03 million rows at each of the first two stages before producing 500 answers. MySQL processed those large hash joins faster than the Python implementation. Simplified Yannakakis pruned the dead ends before constructing prefixes. The plan establishes the join order and cardinalities. The timings measure the whole query.
+The recorded execution plan shows that MySQL first joined R1 with R2, then extended that result through R3, and finally joined R4. It processed about 2.03 million rows at each of the first two intermediate stages before producing only 500 final answers. This is the same intermediate-result behavior seen in the sequential join from Problem 3.
 
-The Python medians come from the Problem 5 comparison. MySQL used server-side timestamps around each full query, with table loading, validation, and the separate plan execution outside the timer. [Python measurements](../results/problem5_results.json) · [MySQL measurements and execution plan](../results/problem6_results.json)
+The difference is that MySQL processed these large intermediate joins much faster than our Python sequential implementation. Simplified Yannakakis behaved differently: it first performed backward semijoin reduction and removed tuples that could not contribute to the final result. As a result, it avoided constructing the large 2.03-million-row intermediates entirely.
+
+Therefore, although MySQL's measured runtime happened to be numerically closer to simplified Yannakakis, its query-processing behavior was much closer to the sequential join.
+
+The Python medians come from the Problem 5 comparison. MySQL used server-side timestamps around each full query, with table loading, validation, and the separate execution-plan run outside the timer. [Python measurements](../results/problem5_results.json) · [MySQL measurements and execution plan](../results/problem6_results.json)
 
 Run `python3 scripts/problem6_solve.py -u root -p` from the repository root using the MySQL setup described in the [README](../README.md).
