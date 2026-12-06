@@ -4,6 +4,8 @@ This project implements and evaluates all seven assignment problems using the su
 
 Problems 1-3 implement the core join algorithms. Problems 4-6 compare their behavior on four-relation line joins and against MySQL. Problem 7 evaluates GenericJoin, generalized hypertree decomposition, and fractional hypertree decomposition on a cyclic query consisting of a triangle followed by a seven-edge tail.
 
+[Read the complete project report (PDF)](CS580_Report.pdf) · [AI usage disclosure](AI_USAGE_DISCLOSURE.md)
+
 ## Results by problem
 
 Each report explains the implementation, correctness, complexity, and experimental results. Reported times are medians of five runs.
@@ -92,7 +94,7 @@ Python timings include:
 
 Input-file loading and result-file writing occur outside the timed interval.
 
-Problems 4 and 5 run five simplified Yannakakis trials followed by five sequential-join trials. The median runtime of the five executions is reported for each algorithm.
+The recorded Problem 4 and 5 comparisons alternated the two algorithms in each of five rounds. The current runner completes five simplified Yannakakis trials followed by five sequential-join trials. The median runtime of the five executions is reported for each algorithm.
 
 MySQL timings measure the complete query execution and returned rows. Table setup, data loading, correctness validation, and the separate `EXPLAIN ANALYZE` execution occur outside the measured interval.
 

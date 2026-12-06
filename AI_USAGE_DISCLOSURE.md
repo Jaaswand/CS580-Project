@@ -1,26 +1,7 @@
-# AI Usage Disclosure
+# AI usage disclosure
 
-This document describes how AI tools were used during the development of this CS 580 project.
+We used AI assistance to study the join algorithms, work through examples, and reason about correctness, intermediate sizes, and asymptotic running times.
 
-## Areas Where AI Was Used
+During implementation, the assistant edited Python join and benchmark code and MySQL scripts, helped organize the repository, and ran benchmarks on the supplied datasets. It also ran independent output checks, including comparisons with SQLite joins, and checked the saved measurements against the reported medians.
 
-AI was used in limited parts of the project, including:
-
-- explaining database and query-processing concepts in simpler terms and with small examples;
-- helping understand algorithms such as hash join, simplified Yannakakis, GenericJoin, generalized hypertree decomposition, and fractional hypertree decomposition;
-- comparing different algorithmic approaches and understanding which techniques were appropriate for different assignment problems;
-- clarifying theoretical concepts such as intermediate-result size, output-sensitive execution, worst-case complexity, and join decomposition;
-- helping organize the repository into source code, scripts, reports, results, datasets, and MySQL-related files;
-- reviewing report wording and improving the clarity of explanations;
-
-## Verification
-
-AI suggestions were reviewed before being incorporated into the project.
-
-
-## Role of AI in the Project
-
-The main role of AI in this project was similar to a learning, review, and organizational assistant.
-
-It helped with understanding concepts, exploring algorithmic ideas, improving explanations, and reviewing the structure of the submission. The final implementation, execution of experiments, debugging decisions, interpretation of results, and submitted project were reviewed and understood by the team.
-
+During report preparation, the assistant drafted and revised sections of the problem reports and README, helped interpret the timing results and MySQL execution plan, and edited the submission PDF, including its methodology and Problem 7 pseudocode.
