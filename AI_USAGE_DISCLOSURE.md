@@ -1,4 +1,8 @@
-# AI usage disclosure
+# Team contributions and AI usage disclosure
+
+As a team, we implemented the join algorithms, ran the Python and MySQL experiments on the supplied datasets, and analyzed how intermediate result sizes affected runtime. We documented our methods, measurements, and conclusions in the project report.
+
+## AI assistance
 
 We used AI assistance to study the join algorithms, work through examples, and reason about correctness, intermediate sizes, and asymptotic running times.
 

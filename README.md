@@ -4,7 +4,7 @@ This project implements and evaluates all seven assignment problems using the su
 
 Problems 1-3 implement the core join algorithms. Problems 4-6 compare their behavior on four-relation line joins and against MySQL. Problem 7 evaluates GenericJoin, generalized hypertree decomposition, and fractional hypertree decomposition on a cyclic query consisting of a triangle followed by a seven-edge tail.
 
-[Read the complete project report (PDF)](CS580_Report.pdf) · [AI usage disclosure](AI_USAGE_DISCLOSURE.md)
+[Read the complete project report (PDF)](CS580_Report.pdf) · [Team contributions and AI usage disclosure](AI_USAGE_DISCLOSURE.md)
 
 ## Results by problem
 
